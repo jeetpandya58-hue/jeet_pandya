@@ -1,1 +1,251 @@
 
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Shopping</title>
+
+    <style>
+        body {
+            background-color: lightgray;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            background-color: navy;
+            color: white;
+            padding: 20px;
+        }
+
+        .product {
+            background-color: white;
+            width: 200px;
+            padding: 20px;
+            margin: 15px;
+            display: inline-block;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+        }
+
+        a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .cart-link {
+            background-color: green;
+            padding: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Shopping Website</h1>
+
+    <h2>Welcome to Online Shopping</h2>
+
+    <p>
+        <button class="cart-link">
+            <a href="cart.html">Go to Cart 🛒</a>
+        </button>
+    </p>
+
+    <div class="product">
+        <h3>T-Shirt 👕</h3>
+        <p>Price: ₹499</p>
+        <button onclick="addCart('T-Shirt',499)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="product">
+        <h3>Shoes 👟</h3>
+        <p>Price: ₹999</p>
+        <button onclick="addCart('Shoes',999)">
+            Add to Cart
+        </button>
+    </div>
+
+    <div class="product">
+        <h3>Watch ⌚</h3>
+        <p>Price: ₹799</p>
+        <button onclick="addCart('Watch',799)">
+            Add to Cart
+        </button>
+    </div>
+
+    <script>
+
+        function addCart(name, price) {
+
+            let cart = JSON.parse(
+                localStorage.getItem("myCart")
+            ) || [];
+
+            cart.push({
+                name: name,
+                price: price
+            });
+
+            localStorage.setItem(
+                "myCart",
+                JSON.stringify(cart)
+            );
+
+            alert(name + " added to cart!");
+
+        }
+
+    </script>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Shopping Cart</title>
+
+    <style>
+        body {
+            background-color: lightgray;
+            font-family: Arial;
+            text-align: center;
+        }
+
+        h1 {
+            background-color: navy;
+            color: white;
+            padding: 20px;
+        }
+
+        #cart {
+            background-color: white;
+            padding: 20px;
+            margin: 20px;
+        }
+
+        button {
+            background-color: blue;
+            color: white;
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            margin: 5px;
+        }
+
+        .remove {
+            background-color: red;
+        }
+
+        .home {
+            background-color: green;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Shopping Cart 🛒</h1>
+
+    <div id="cart">
+        <h2>Selected Products</h2>
+
+        <div id="items"></div>
+
+        <h2 id="total">Total: ₹0</h2>
+
+        <button onclick="checkout()">
+            Checkout
+        </button>
+
+    </div>
+
+    <button class="home" onclick="goHome()">
+        Continue Shopping
+    </button>
+
+    <script>
+
+        let cart = JSON.parse(
+            localStorage.getItem("myCart")
+        ) || [];
+
+        function showCart() {
+
+            let items = document.getElementById("items");
+
+            let total = 0;
+
+            items.innerHTML = "";
+
+            if (cart.length === 0) {
+                items.innerHTML = "Your cart is empty!";
+            }
+
+            cart.forEach(function(product, index) {
+
+                total = total + product.price;
+
+                items.innerHTML +=
+                    "<p>" + product.name +
+                    " - ₹" + product.price +
+                    " <button class='remove' onclick='removeItem(" +
+                    index + ")'>Remove</button></p>";
+
+            });
+
+            document.getElementById("total").innerHTML =
+                "Total: ₹" + total;
+
+        }
+
+        function removeItem(index) {
+
+            cart.splice(index, 1);
+
+            localStorage.setItem(
+                "myCart",
+                JSON.stringify(cart)
+            );
+
+            showCart();
+
+        }
+
+        function checkout() {
+
+            if (cart.length === 0) {
+                alert("Your cart is empty!");
+            } else {
+                alert("Thank you for shopping!");
+                cart = [];
+
+                localStorage.setItem(
+                    "myCart",
+                    JSON.stringify(cart)
+                );
+
+                showCart();
+            }
+
+        }
+
+        function goHome() {
+            window.location.href = "index.html";
+        }
+
+        showCart();
+
+    </script>
+
+</body>
+</html>
+
